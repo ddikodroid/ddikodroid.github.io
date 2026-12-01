@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: plain
 title: "Privacy Policy – Sambung Ayat"
 permalink: /sambung-ayat/privacy-policy/
 ---
