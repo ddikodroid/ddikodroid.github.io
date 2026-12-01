@@ -1,8 +1,12 @@
 ---
-layout: page
-title: "Sambung Ayat – Kebijakan Privasi / Privacy Policy"
+layout: default
+title: "Privacy Policy – Sambung Ayat"
 permalink: /sambung-ayat/privacy-policy/
 ---
+
+# Privacy Policy
+
+**Sambung Ayat** · Kebijakan Privasi
 
 *Berlaku sejak / Effective: 1 Desember 2026*
 
