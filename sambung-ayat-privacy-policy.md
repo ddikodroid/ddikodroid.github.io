@@ -25,7 +25,7 @@ permalink: /sambung-ayat/privacy-policy/
 
 **Perubahan.** Jika kebijakan ini berubah, versi terbaru akan dimuat di halaman ini dengan tanggal berlaku yang baru.
 
-**Kontak.** Pertanyaan tentang kebijakan ini: [ahmadsyarifuddinr@gmail.com](mailto:ahmadsyarifuddinr@gmail.com)
+**Kontak.** Pertanyaan tentang kebijakan ini: [ddikodroid@gmail.com](mailto:ddikodroid@gmail.com)
 
 ---
 
@@ -48,4 +48,4 @@ permalink: /sambung-ayat/privacy-policy/
 
 **Changes.** If this policy changes, the updated version will be posted on this page with a new effective date.
 
-**Contact.** Questions about this policy: [ahmadsyarifuddinr@gmail.com](mailto:ahmadsyarifuddinr@gmail.com)
+**Contact.** Questions about this policy: [ddikodroid@gmail.com](mailto:ddikodroid@gmail.com)
