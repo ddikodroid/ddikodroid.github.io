@@ -1,17 +1,17 @@
 // Sambung Ayat service worker: makes the web app installable and playable offline.
 // VERSION and PRECACHE are filled in by scripts/finalize-web.mjs at build time.
-const VERSION = '202612020655';
+const VERSION = '202612020704';
 const PRECACHE = [
- "./_expo/static/js/web/[level]-6c8ee5cc20cf412e92ec74c1b24abe6a.js",
- "./_expo/static/js/web/[n]-36425150dac40a90ddf9a8ce331e91a1.js",
- "./_expo/static/js/web/[n]-3d05715461b9a08162367f36ed6adcb4.js",
- "./_expo/static/js/web/[p]-48e5173a87f2200269577558e5eef9ce.js",
- "./_expo/static/js/web/__common-6ec07534545a3e737ead127d88223610.js",
+ "./_expo/static/js/web/[level]-1227d0ebd6ce2b8ad748936426d87725.js",
+ "./_expo/static/js/web/[n]-cb60ffeadf541461aea6bd47dc382b13.js",
+ "./_expo/static/js/web/[n]-f8c24a296d3dec6144b38858d41ffba8.js",
+ "./_expo/static/js/web/[p]-fd271601890c29dc0c26c925764f0647.js",
+ "./_expo/static/js/web/__common-158bf420e633c4bbc83a4a37cf435529.js",
  "./_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js",
  "./_expo/static/js/web/_layout-61d721f70137d50a95983b398c33764a.js",
- "./_expo/static/js/web/entry-5630a825cc25ebe5635d55924038eb62.js",
+ "./_expo/static/js/web/entry-b73a4a0f6756905c53dc6265be3181eb.js",
  "./_expo/static/js/web/hafalanku-2811d10cd87f551a12f6536aa8ca0ede.js",
- "./_expo/static/js/web/index-ca6fd873ceb380ddcc530f8750d2d78a.js",
+ "./_expo/static/js/web/index-719c210dc1822d6be7a52fdff06d91c2.js",
  "./assets/assets/sfx/complete.0418e9bb14c495dc46bdb937993c9629.wav",
  "./assets/assets/sfx/correct.4cf51861d5104c1d9b9a5d597243e1d8.wav",
  "./assets/assets/sfx/tap.b002a4f7b524236b8e2a11f4eafa0b4d.wav",
