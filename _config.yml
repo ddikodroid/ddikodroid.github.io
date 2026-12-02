@@ -5,3 +5,4 @@ description: This is my little corner of the internet.
 # Sambung Ayat web app (Expo export puts its bundles in _expo/)
 include:
   - _expo
+  - "__*.js"
