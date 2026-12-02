@@ -1,0 +1,20 @@
+{
+  "name": "Sambung Ayat",
+  "short_name": "Sambung Ayat",
+  "description": "Latihan hafalan Al-Qur'an: sambung ayat per level, per halaman, dan per surah. Fitur dengar murattal memerlukan koneksi internet.",
+  "lang": "id",
+  "id": "/sambung-ayat/",
+  "start_url": "/sambung-ayat/",
+  "scope": "/sambung-ayat/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFEBD2",
+  "theme_color": "#E0703A",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

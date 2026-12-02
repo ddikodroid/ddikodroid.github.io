@@ -1,10 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
     <title>Sambung Ayat</title>
+    <meta name="description" content="Latihan hafalan Al-Qur'an: sambung ayat per level, per halaman, dan per surah. Fitur dengar murattal memerlukan koneksi internet." />
+
+    <!-- PWA: installable on Android (Chrome) and iOS / iPadOS (Safari → Share → Add to Home Screen) -->
+    <link rel="manifest" href="/sambung-ayat/manifest.webmanifest" />
+    <meta name="theme-color" content="#E0703A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Sambung Ayat" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="/sambung-ayat/icons/apple-touch-icon.png" />
+
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
@@ -15,6 +26,9 @@
       /* These styles disable body scrolling if you are using <ScrollView> */
       body {
         overflow: hidden;
+        background-color: #ffebd2;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
       }
       /* These styles make the root element full-height */
       #root {
@@ -23,13 +37,21 @@
         flex: 1;
       }
     </style>
-  <link rel="icon" href="/sambung-ayat/favicon.ico?v=202612021142"/></head>
+  <link rel="icon" href="/sambung-ayat/favicon.ico?v=202612020643"/></head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/sambung-ayat/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/sambung-ayat/_expo/static/js/web/__common-bb3d71582cf3213c8df77120c9fd9c3c.js" defer></script><script src="/sambung-ayat/_expo/static/js/web/entry-bd2221e4358cd62dcb2868f4cd7bf8cc.js" defer></script>
+    <script>
+      // Offline support + installability. Skipped on the Metro dev server.
+      if ('serviceWorker' in navigator && location.port !== '8081') {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sambung-ayat/sw.js', { scope: '/sambung-ayat/' }).catch(function () {});
+        });
+      }
+    </script>
+  <script src="/sambung-ayat/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/sambung-ayat/_expo/static/js/web/__common-d0b85ae36f455db7ec0eb410d8036936.js" defer></script><script src="/sambung-ayat/_expo/static/js/web/entry-7445d7c6f1587ab66dcf407ebf8d7f7d.js" defer></script>
 </body>
 </html>
