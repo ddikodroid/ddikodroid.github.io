@@ -11,3 +11,4 @@ software development, plus whatever I'm into outside of work.
 - 📓 [Bentang Jawa 2026](/bentang-jawa-2026/)
 - 🐪 [Sambung Ayat](/sambung-ayat/)
 - 🚴 [Ektiviti](/ektiviti/)
+- 📱 [My First Static Website](/my-first-static-website/)
