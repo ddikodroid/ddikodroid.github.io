@@ -5,8 +5,10 @@ permalink: /404.html
 ---
 <script>
   // Sambung Ayat is a single-page app: send its deep links back to the app entry point.
+  // Keep the path (and query) in ?p= so the app can reopen the same screen.
   if (location.pathname.indexOf('/sambung-ayat/') === 0 && location.pathname.indexOf('/sambung-ayat/privacy-policy') !== 0) {
-    location.replace('/sambung-ayat/');
+    var rest = location.pathname.slice('/sambung-ayat'.length) + location.search;
+    location.replace('/sambung-ayat/' + (rest.length > 1 ? '?p=' + encodeURIComponent(rest) : '') + location.hash);
   }
 </script>
 
