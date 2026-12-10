@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>Kisah Nabi</title>
+    <meta name="description" content="Kumpulan kisah 25 nabi bergambar, dibaca per halaman seperti buku — dalam Bahasa Indonesia dan English." />
+
+    <!-- PWA: installable on Android (Chrome) and iOS / iPadOS (Safari → Share → Add to Home Screen) -->
+    <link rel="manifest" href="/kisah-nabi/manifest.webmanifest" />
+    <meta name="theme-color" content="#E0703A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Kisah Nabi" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="/kisah-nabi/icons/apple-touch-icon.png" />
+
+    <script>
+      // Deep links on GitHub Pages: the site's root 404.html sends /kisah-nabi/kisah/nuh to
+      // /kisah-nabi/?p=%2Fkisah%2Fnuh. Put the real path back before the router reads the URL.
+      (function () {
+        var m = location.search.match(/[?&]p=([^&]*)/);
+        if (!m) return;
+        var path = decodeURIComponent(m[1]);
+        if (path.charAt(0) !== '/' || path.charAt(1) === '/') return; // same-origin paths only
+        history.replaceState(null, '', '/kisah-nabi' + path + location.hash);
+      })();
+    </script>
+
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+        background-color: #ffebd2;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/kisah-nabi/favicon.ico?v=202612100151"/></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+    <script>
+      // Offline support + installability. Skipped on the Metro dev server.
+      if ('serviceWorker' in navigator && location.port !== '8081') {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/kisah-nabi/sw.js', { scope: '/kisah-nabi/' }).catch(function () {});
+        });
+      }
+    </script>
+  <script src="/kisah-nabi/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/kisah-nabi/_expo/static/js/web/__common-fe8bb7420ebf1d1adbe830d676236bfc.js" defer></script><script src="/kisah-nabi/_expo/static/js/web/entry-91d1cce2be0081042e3649a9077a18d1.js" defer></script>
+</body>
+</html>

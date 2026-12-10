@@ -1,0 +1,20 @@
+{
+  "name": "Kisah Nabi",
+  "short_name": "Kisah Nabi",
+  "description": "Kumpulan kisah 25 nabi bergambar, dibaca per halaman seperti buku (Indonesia / English).",
+  "lang": "id",
+  "id": "/kisah-nabi/",
+  "start_url": "/kisah-nabi/",
+  "scope": "/kisah-nabi/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFEBD2",
+  "theme_color": "#E0703A",
+  "categories": ["education", "books", "kids"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
