@@ -1,12 +1,12 @@
 // Sambung Ayat service worker: makes the web app installable and playable offline.
 // VERSION and PRECACHE are filled in by scripts/finalize-web.mjs at build time.
-const VERSION = '202612090925';
+const VERSION = '202612101028';
 const PRECACHE = [
  "./_expo/static/js/web/[level]-407115c6f655378ba18a560fc47ee9b6.js",
  "./_expo/static/js/web/[n]-0f99d53da221804caaaabd70c03b835a.js",
  "./_expo/static/js/web/[n]-c43924225e78f0eb258f5925c5cb7e98.js",
  "./_expo/static/js/web/[p]-d66c208f8a1866b91c279adde10936f5.js",
- "./_expo/static/js/web/__common-a03d2e5d61485617d6a8d0ce926530d1.js",
+ "./_expo/static/js/web/__common-32fea1ad7dd161abc6ecfdb857a8637c.js",
  "./_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js",
  "./_expo/static/js/web/_layout-5c0955a8bca636200f86470b4229c349.js",
  "./_expo/static/js/web/entry-a01851bd4d4f905669a5ab99ab5e1355.js",
