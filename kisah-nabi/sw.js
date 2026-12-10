@@ -1,14 +1,14 @@
 // Kisah Nabi service worker: makes the web app installable and playable offline.
 // VERSION and PRECACHE are filled in by scripts/finalize-web.mjs at build time.
-const VERSION = '202612100328';
+const VERSION = '202612100339';
 const PRECACHE = [
- "./_expo/static/js/web/[id]-6af2bcf12a2962f7a305fc09d973a182.js",
- "./_expo/static/js/web/__common-633b5b3bf62fed7b5970925b169f8d9c.js",
+ "./_expo/static/js/web/[id]-16c947e4f8640df5821af5367deb161e.js",
+ "./_expo/static/js/web/__common-2bacc52e585db75f2396ce5f640e2d52.js",
  "./_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js",
  "./_expo/static/js/web/_layout-8c07ba480ef3f1aeb9285ca615e00363.js",
- "./_expo/static/js/web/entry-5ee6079881eeb35a066200deb0469f02.js",
+ "./_expo/static/js/web/entry-61dff1f206dbfcb19aafdcb400f65549.js",
  "./_expo/static/js/web/index-588f13f72902169013e01d2ba24916c4.js",
- "./_expo/static/js/web/sumber-85075e80382aba34c788be18e78b76d5.js",
+ "./_expo/static/js/web/sumber-c83ea2373b3fc7b51affc0e1ecc250f7.js",
  "./assets/node_modules/@expo-google-fonts/amiri-quran/400Regular/AmiriQuran_400Regular.f294ac0b92a74fed1018c06af36af076.ttf",
  "./assets/node_modules/@expo-google-fonts/fredoka/300Light/Fredoka_300Light.cbedf5ac5c45836f47dd224e859e19da.ttf",
  "./assets/node_modules/@expo-google-fonts/fredoka/400Regular/Fredoka_400Regular.e1acb36133ba3fedec8ab2610cd61c6b.ttf",
