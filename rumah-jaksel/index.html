@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rumah dijual di Cipete, Cilandak, Pejaten dan Tebet (Jakarta Selatan): foto, harga, harga per m² tanah, peta dan filter. Data dari rumah123 dan 99.co.">
+<title>Rumah Jakarta Selatan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#9a9a9a);
+  --line:light-dark(#e2e2e2,#2a2a2a);--card:light-dark(#fff,#161616);--soft:light-dark(#f3f3f3,#1d1d1d);--red:#e4002b;
+  --Cipete:#d62246;--Cilandak:#1f6feb;--Pejaten:#e08a00;--Tebet:#0d9488}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(30px,4.6vw,50px);line-height:1.05;margin:0 0 8px;letter-spacing:-.01em}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+header{border-top:8px solid var(--ink)}
+.sub{color:var(--mute);margin:0 0 22px}
+.upd{margin:0 0 4px;font-weight:600}.upd i{font-style:normal;color:var(--mute);font-weight:400}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 28px}
+.area{border-top:3px solid var(--c);padding-top:8px}
+.area b{font-size:18px}.area .n{color:var(--mute);font-size:14px}
+.big{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:30px;line-height:1.1}
+.big small{font-size:14px;font-weight:600;font-stretch:100%;color:var(--mute)}
+.meter{height:8px;background:var(--soft);margin:6px 0 4px}.meter i{display:block;height:100%;background:var(--c)}
+.k{font-size:13px;color:var(--mute)}
+.controls{position:sticky;top:0;z-index:1000;background:var(--bg);border-block:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding-block:12px}
+.controls label{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+input,select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 10px}
+input[type=number]{width:6.2em}input[type=search]{width:min(240px,70vw)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button{cursor:pointer;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-color:var(--c);color:var(--ink);background:transparent}
+.chip[aria-pressed=true]{background:var(--c);color:#fff}
+.check{display:flex!important;grid-auto-flow:column;align-items:center;gap:6px;min-height:44px;color:var(--ink)!important;font-size:15px!important}
+.check input{min-height:0;width:20px;height:20px;accent-color:var(--red)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);gap:24px;padding-top:18px}
+#mapwrap{position:sticky;top:90px;height:calc(100vh - 110px)}
+#map{height:calc(100% - 44px);border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.views{display:none}
+.count{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
+.count b{font-size:20px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.card:hover{border-color:var(--ink)}
+.ph{position:relative;aspect-ratio:3/2;background:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .tag{position:absolute;left:8px;top:8px;background:var(--c);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px}
+.star{position:absolute;right:6px;top:6px;min-height:40px;width:40px;padding:0;border:0;border-radius:50%;background:rgb(0 0 0/.45);color:#fff;font-size:20px;line-height:1}
+.star[aria-pressed=true]{color:#ffd23f}
+.body{padding:10px 12px 12px;display:grid;gap:4px}
+.price{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:24px;line-height:1.1}
+.ppm{font-size:14px;color:var(--mute)}.ppm b{color:var(--ink)}
+.specs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px}
+.t{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.flags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.flags span{background:var(--soft);padding:1px 7px;border-radius:4px}
+.flags .warn{background:var(--red);color:#fff}
+#more{margin:20px auto;display:block}
+.empty{padding:40px 0;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+dialog{border:0;border-radius:12px;padding:0;width:min(720px,94vw);max-height:92vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+dialog img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--soft)}
+.dbody{padding:16px 20px 20px}
+.dbody table{border-collapse:collapse;width:100%;margin:10px 0}
+.dbody td{border-bottom:1px solid var(--line);padding:6px 4px;font-size:15px}.dbody td:first-child{color:var(--mute);width:42%}
+.dbody p{white-space:pre-line}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.close{position:absolute;right:10px;top:10px;width:44px;padding:0;border-radius:50%;background:rgb(0 0 0/.55);color:#fff;border:0;font-size:22px}
+.leaflet-popup-content{font:14px/1.4 Archivo,system-ui,sans-serif}.leaflet-popup-content b{font-size:16px}
+@media(max-width:900px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .views{display:flex;gap:6px}
+  .views button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  main[data-view=list] #mapwrap{display:none}
+  main[data-view=map] #list{display:none}
+  #mapwrap{position:static;height:70vh}
+  .controls{position:static}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1 id="h1">Rumah dijual di Jakarta Selatan</h1>
+  <p class="upd" id="upd"></p>
+  <p class="sub" id="sub">Memuat data…</p>
+  <div class="areas" id="areas"></div>
+</header>
+
+<div class="controls band" role="search">
+  <div class="chips" id="chips" aria-label="Area"></div>
+  <label>Harga min (M)<input type="number" id="pmin" step="0.1" min="0" inputmode="decimal"></label>
+  <label>Harga maks (M)<input type="number" id="pmax" step="0.1" min="0" inputmode="decimal"></label>
+  <label>LT min (m²)<input type="number" id="ltmin" step="10" min="0" inputmode="numeric"></label>
+  <label>KT min<select id="ktmin"><option value="0">Semua</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+  <label>Urutkan<select id="sort">
+    <option value="ppm">Rp/m² tanah termurah</option>
+    <option value="price">Harga termurah</option>
+    <option value="-price">Harga termahal</option>
+    <option value="-land">Tanah terluas</option>
+    <option value="-building">Bangunan terluas</option>
+  </select></label>
+  <label>Cari<input type="search" id="q" placeholder="jalan, komplek, kata kunci…"></label>
+  <label class="check"><input type="checkbox" id="shm"> Hanya SHM</label>
+  <label class="check"><input type="checkbox" id="hideflag" checked> Sembunyikan yang mencurigakan</label>
+  <label class="check"><input type="checkbox" id="saved"> Hanya ★ simpanan</label>
+  <button id="reset" type="button">Reset</button>
+</div>
+
+<main class="band" id="main" data-view="list">
+  <section id="list">
+    <div class="count">
+      <div><b id="n">0</b> rumah <span class="k" id="nsub"></span></div>
+      <div class="views"><button type="button" data-v="list" aria-pressed="true">Daftar</button><button type="button" data-v="map" aria-pressed="false">Peta</button></div>
+    </div>
+    <div id="grid"></div>
+    <button id="more" type="button" hidden>Tampilkan lebih banyak</button>
+  </section>
+  <aside id="mapwrap">
+    <div id="map" role="region" aria-label="Peta lokasi"></div>
+    <p class="note" id="mapnote"></p>
+  </aside>
+</main>
+
+<dialog id="dlg"><div id="dcontent"></div></dialog>
+
+<script src="data.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+{
+const DATA = (window.LISTINGS && window.LISTINGS.listings) || [];
+const AREAS = ['Cipete', 'Cilandak', 'Pejaten', 'Tebet'].filter(a => DATA.some(d => d.area === a));
+const SITE = {rumah123: 'rumah123', '99co': '99.co'};
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const col = a => `var(--${AREAS.includes(a) ? a : 'ink'})`;
+const num = (v, d = 0) => v == null ? '–' : Number(v).toLocaleString('id-ID', {maximumFractionDigits: d});
+const rp = v => v == null ? '–' : v >= 1e9 ? `Rp ${num(v / 1e9, 2)} M` : `Rp ${num(v / 1e6)} jt`;
+const jt = v => v == null ? '–' : `Rp ${num(v / 1e6, 1)} jt`;
+const median = xs => { const s = xs.filter(x => x != null).sort((a, b) => a - b); if (!s.length) return null; const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+
+const prices = DATA.map(d => d.price_idr).filter(Boolean);
+const DEFAULTS = {areas: AREAS, pmin: '', pmax: '', ltmin: '', ktmin: '0', sort: 'ppm', q: '', shm: false, hideflag: true, saved: false};
+let F = {...DEFAULTS, ...store.get('rumah-jaksel:filters', {})};
+F.areas = F.areas.filter(a => AREAS.includes(a));
+if (!F.areas.length) F.areas = AREAS;
+let saved = new Set(store.get('rumah-jaksel:saved', []));
+let shown = 48, list = [];
+
+/* header */
+if (prices.length) {
+  const lo = Math.min(...prices), hi = Math.max(...prices);
+  $('h1').textContent = `Rumah Rp ${num(lo / 1e9, 1)}–${num(hi / 1e9, 1)} M di Jakarta Selatan`;
+  const upd = window.LISTINGS.updated_at || DATA.map(d => d.scraped_at).filter(Boolean).sort().pop();
+  if (upd) {
+    const t = new Date(upd);
+    const when = t.toLocaleString('id-ID', {timeZone: 'Asia/Jakarta', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+    const days = Math.floor((Date.now() - t) / 864e5);
+    const ago = days < 1 ? 'hari ini' : days === 1 ? 'kemarin' : `${days} hari lalu`;
+    $('upd').innerHTML = `Data terakhir diperbarui ${esc(when)} WIB <i>(${esc(ago)})</i>`;
+  }
+  $('sub').textContent = `${num(DATA.length)} rumah dari rumah123 dan 99.co · harga penawaran, bukan harga transaksi. Bar menunjukkan median harga per m² tanah.`;
+} else {
+  $('sub').textContent = 'Belum ada data. Jalankan: python scrape.py lalu python web.py';
+}
+const areaStats = AREAS.map(a => {
+  const xs = DATA.filter(d => d.area === a);
+  return {a, n: xs.length, price: median(xs.map(d => d.price_idr)), ppm: median(xs.map(d => d.price_per_land_m2)), lt: median(xs.map(d => d.land_m2))};
+});
+const maxPpm = Math.max(...areaStats.map(s => s.ppm || 0), 1);
+$('areas').innerHTML = areaStats.map(s => `
+  <div class="area" style="--c:${col(s.a)}">
+    <b>${esc(s.a)}</b> <span class="n">${num(s.n)} rumah</span>
+    <div class="big">${jt(s.ppm)} <small>/m² tanah</small></div>
+    <div class="meter"><i style="width:${(s.ppm || 0) / maxPpm * 100}%"></i></div>
+    <div class="k">Median ${rp(s.price)} · LT ${num(s.lt)} m²</div>
+  </div>`).join('');
+$('chips').innerHTML = AREAS.map(a => `<button type="button" class="chip" style="--c:${col(a)}" data-a="${esc(a)}">${esc(a)}</button>`).join('');
+
+/* filtering */
+function syncInputs() {
+  for (const k of ['pmin', 'pmax', 'ltmin', 'ktmin', 'sort', 'q']) $(k).value = F[k];
+  for (const k of ['shm', 'hideflag', 'saved']) $(k).checked = F[k];
+  for (const b of $('chips').children) b.setAttribute('aria-pressed', F.areas.includes(b.dataset.a));
+}
+function apply() {
+  const pmin = parseFloat(F.pmin) * 1e9, pmax = parseFloat(F.pmax) * 1e9, lt = parseFloat(F.ltmin), kt = +F.ktmin;
+  const q = F.q.trim().toLowerCase();
+  list = DATA.filter(d =>
+    F.areas.includes(d.area) &&
+    !(pmin && d.price_idr < pmin) && !(pmax && d.price_idr > pmax) &&
+    !(lt && !(d.land_m2 >= lt)) && !(kt && !(d.bedrooms >= kt)) &&
+    !(F.shm && d.certificate !== 'SHM') && !(F.hideflag && d.check) &&
+    !(F.saved && !saved.has(d.url)) &&
+    !(q && !`${d.title} ${d.location_text} ${d.description}`.toLowerCase().includes(q)));
+  const key = {ppm: d => d.price_per_land_m2, price: d => d.price_idr, '-price': d => -d.price_idr,
+               '-land': d => -(d.land_m2 || 0), '-building': d => -(d.building_m2 || 0)}[F.sort];
+  list.sort((a, b) => (key(a) ?? Infinity) - (key(b) ?? Infinity));
+  store.set('rumah-jaksel:filters', F);
+  shown = 48;
+  render();
+  drawMap();
+}
+
+/* list */
+function card(d, i) {
+  const specs = [
+    d.land_m2 && `LT <b>${num(d.land_m2)}</b> m²`, d.building_m2 && `LB <b>${num(d.building_m2)}</b> m²`,
+    d.bedrooms && `${num(d.bedrooms)} KT`, d.bathrooms && `${num(d.bathrooms)} KM`, d.floors && `${num(d.floors)} lantai`,
+  ].filter(Boolean).map(x => `<span>${x}</span>`).join('');
+  const flags = [
+    d.certificate && `<span>${esc(d.certificate)}</span>`,
+    d.postings > 1 && `<span>diposting ${num(d.postings)}×</span>`,
+    d.check && `<span class="warn">jauh di bawah median</span>`,
+  ].filter(Boolean).join('');
+  return `<article class="card" data-i="${i}" tabindex="0" style="--c:${col(d.area)}">
+    <div class="ph">${d.image ? `<img src="${esc(d.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+      <span class="tag">${esc(d.area)}</span>
+      <button type="button" class="star" data-star="${i}" aria-pressed="${saved.has(d.url)}" aria-label="Simpan">★</button></div>
+    <div class="body">
+      <div class="price">${rp(d.price_idr)}</div>
+      <div class="ppm"><b>${jt(d.price_per_land_m2)}</b> /m² tanah</div>
+      <div class="specs">${specs}</div>
+      <div class="t">${esc(d.title)}</div>
+      ${flags ? `<div class="flags">${flags}</div>` : ''}
+    </div></article>`;
+}
+function render() {
+  $('n').textContent = num(list.length);
+  $('nsub').textContent = list.length ? `· median ${rp(median(list.map(d => d.price_idr)))} · ${jt(median(list.map(d => d.price_per_land_m2)))}/m² tanah` : '';
+  $('grid').innerHTML = list.length ? list.slice(0, shown).map(card).join('')
+    : '<p class="empty">Tidak ada rumah yang cocok. Longgarkan filternya.</p>';
+  $('more').hidden = list.length <= shown;
+  $('more').textContent = `Tampilkan lebih banyak (${num(list.length - shown)} lagi)`;
+}
+
+/* detail */
+function open(d) {
+  const rows = [
+    ['Harga', rp(d.price_idr)], ['Rp/m² tanah', jt(d.price_per_land_m2)], ['Rp/m² bangunan', jt(d.price_per_building_m2)],
+    ['Luas tanah', d.land_m2 && `${num(d.land_m2)} m²`], ['Luas bangunan', d.building_m2 && `${num(d.building_m2)} m²`],
+    ['Kamar tidur / mandi', `${num(d.bedrooms)} / ${num(d.bathrooms)}`], ['Lantai', d.floors && num(d.floors)],
+    ['Sertifikat', d.certificate], ['Perabot', d.furnishing], ['Lokasi', d.location_text || d.district],
+    ['Diposting', d.postings > 1 ? `${num(d.postings)}× (LT & LB sama; ini yang termurah)` : null], ['Sumber', SITE[d.source] || d.source],
+  ].filter(r => r[1] != null && r[1] !== '');
+  $('dcontent').innerHTML = `
+    ${d.image ? `<img src="${esc(d.image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+    <button type="button" class="close" id="dclose" aria-label="Tutup">×</button>
+    <div class="dbody">
+      <div class="price">${rp(d.price_idr)}</div>
+      <h2 style="font-size:19px;margin:4px 0 0">${esc(d.title)}</h2>
+      ${d.check ? `<p style="color:var(--red);margin:6px 0">Harga per m² jauh di bawah median ${esc(d.area)}. Bisa salah ketik, akses gang, atau ada masalah lain — cek dulu.</p>` : ''}
+      <table>${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+      ${d.description ? `<p>${esc(d.description)}</p>` : ''}
+      <div class="row">
+        <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">Buka di ${esc(SITE[d.source] || d.source)} ↗</a>
+        <button type="button" id="dstar" aria-pressed="${saved.has(d.url)}">${saved.has(d.url) ? '★ Tersimpan' : '☆ Simpan'}</button>
+        ${d.latitude != null ? '<button type="button" id="dmap">Lihat di peta</button>' : ''}
+      </div>
+    </div>`;
+  $('dclose').onclick = () => $('dlg').close();
+  $('dstar').onclick = () => { toggle(d); open(d); };
+  if ($('dmap')) $('dmap').onclick = () => { $('dlg').close(); focusMap(d); };
+  if (!$('dlg').open) $('dlg').showModal();
+}
+function toggle(d) {
+  saved.has(d.url) ? saved.delete(d.url) : saved.add(d.url);
+  store.set('rumah-jaksel:saved', [...saved]);
+  for (const b of document.querySelectorAll(`[data-star]`)) b.setAttribute('aria-pressed', saved.has(list[b.dataset.star].url));
+  if (F.saved) apply();
+}
+
+/* map */
+let map, cluster;
+const markers = new Map();
+if (window.L) {
+  map = L.map('map', {scrollWheelZoom: true}).setView([-6.27, 106.82], 13);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap'}).addTo(map);
+  cluster = L.markerClusterGroup ? L.markerClusterGroup({maxClusterRadius: 40}) : L.layerGroup();
+  map.addLayer(cluster);
+} else {
+  $('map').innerHTML = '<p class="empty" style="padding:20px">Peta tidak bisa dimuat (perlu internet).</p>';
+}
+function popup(d) {
+  const el = document.createElement('div');
+  el.innerHTML = `<b></b><br><span class="p"></span><br><a href="#">Detail</a>`;
+  el.querySelector('b').textContent = rp(d.price_idr);
+  el.querySelector('.p').textContent = `LT ${num(d.land_m2)} m² · ${jt(d.price_per_land_m2)}/m² · ${d.area}`;
+  el.querySelector('a').onclick = e => { e.preventDefault(); open(d); };
+  return el;
+}
+function drawMap() {
+  if (!map) return;
+  cluster.clearLayers(); markers.clear();
+  const pts = list.filter(d => d.latitude != null);
+  for (const d of pts) {
+    const c = getComputedStyle(document.documentElement).getPropertyValue(`--${d.area}`).trim() || '#111';
+    const m = L.circleMarker([d.latitude, d.longitude], {radius: 8, color: '#fff', weight: 2, fillColor: c, fillOpacity: .95}).bindPopup(() => popup(d));
+    markers.set(d, m); cluster.addLayer(m);
+  }
+  $('mapnote').textContent = `${num(pts.length)} dari ${num(list.length)} rumah punya titik lokasi sendiri. Sisanya hanya mencantumkan pusat kecamatan, jadi tidak ditampilkan di peta.`;
+  if (pts.length) map.fitBounds(L.latLngBounds(pts.map(d => [d.latitude, d.longitude])).pad(0.1), {maxZoom: 15});
+}
+function focusMap(d) {
+  setView('map');
+  const m = markers.get(d); if (!m) return;
+  cluster.zoomToShowLayer ? cluster.zoomToShowLayer(m, () => m.openPopup()) : (map.setView(m.getLatLng(), 16), m.openPopup());
+}
+function setView(v) {
+  $('main').dataset.view = v;
+  for (const b of document.querySelectorAll('.views button')) b.setAttribute('aria-pressed', b.dataset.v === v);
+  if (map) setTimeout(() => map.invalidateSize(), 0);
+}
+
+/* events */
+for (const k of ['pmin', 'pmax', 'ltmin', 'ktmin', 'sort']) $(k).addEventListener('change', () => { F[k] = $(k).value; apply(); });
+let qt; $('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { F.q = $('q').value; apply(); }, 200); });
+for (const k of ['shm', 'hideflag', 'saved']) $(k).addEventListener('change', () => { F[k] = $(k).checked; apply(); });
+$('chips').addEventListener('click', e => {
+  const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+  F.areas = F.areas.includes(a) ? F.areas.filter(x => x !== a) : [...F.areas, a];
+  if (!F.areas.length) F.areas = [a];
+  syncInputs(); apply();
+});
+$('reset').onclick = () => { F = {...DEFAULTS}; syncInputs(); apply(); };
+$('more').onclick = () => { shown += 48; render(); };
+$('grid').addEventListener('click', e => {
+  const s = e.target.closest('[data-star]');
+  if (s) { e.stopPropagation(); toggle(list[s.dataset.star]); return; }
+  const c = e.target.closest('.card'); if (c) open(list[c.dataset.i]);
+});
+$('grid').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('card')) open(list[e.target.dataset.i]); });
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+for (const b of document.querySelectorAll('.views button')) b.onclick = () => setView(b.dataset.v);
+
+syncInputs();
+apply();
+}
+</script>
+</body>
+</html>
