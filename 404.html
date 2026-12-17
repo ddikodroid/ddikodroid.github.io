@@ -4,7 +4,7 @@ title: "Halaman tidak ditemukan"
 permalink: /404.html
 ---
 <script>
-  // Sambung Ayat and Kisah Nabi are single-page apps: send their deep links back to the app entry point.
+  // Sambung Ayat, Kisah Nabi and Al-Qur'an Tajwid are single-page apps: send their deep links back to the app entry point.
   // Keep the path (and query) in ?p= so the app can reopen the same screen.
   (function (apps) {
     for (var i = 0; i < apps.length; i++) {
@@ -14,7 +14,7 @@ permalink: /404.html
       location.replace(base + '/' + (rest.length > 1 ? '?p=' + encodeURIComponent(rest) : '') + location.hash);
       return;
     }
-  })(['/sambung-ayat', '/kisah-nabi']);
+  })(['/sambung-ayat', '/kisah-nabi', '/quran-tajwid']);
 </script>
 
 # 404
