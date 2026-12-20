@@ -1,19 +1,19 @@
 // Sambung Ayat service worker: makes the web app installable and playable offline.
 // VERSION and PRECACHE are filled in by scripts/finalize-web.mjs at build time.
-const VERSION = '202612200241';
+const VERSION = '202612200437';
 const PRECACHE = [
- "./_expo/static/js/web/[level]-d3cfb62ff3885d3b5f3244b677bb873d.js",
- "./_expo/static/js/web/[n]-8e7746774a18b3a15806f8f4c724d7f0.js",
- "./_expo/static/js/web/[n]-eebe7b5ade17b630b52bb7bd2264511e.js",
- "./_expo/static/js/web/[n]-f90f7d9c935063281281e1a1eb7312af.js",
- "./_expo/static/js/web/[p]-340055cd239c8300358939261a0b7067.js",
- "./_expo/static/js/web/__common-c98927a58c663da8716456374d9beb8d.js",
+ "./_expo/static/js/web/[level]-a46b2cde8fb1ec2067555b546220b0b3.js",
+ "./_expo/static/js/web/[n]-130bc092468e2827a50004046fd3e9bd.js",
+ "./_expo/static/js/web/[n]-f5908e8d84bf946b9d2432a936c62dbf.js",
+ "./_expo/static/js/web/[n]-fdddb2e3b2d4c5a24f4321795891f7f2.js",
+ "./_expo/static/js/web/[p]-e0d6f378cb3bbb2ead7f863d1a6880bb.js",
+ "./_expo/static/js/web/__common-abdc4305da526ee6c08e8b01e9df85f4.js",
  "./_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js",
- "./_expo/static/js/web/_layout-85ce524dbe82243c1947ecc9ca965c07.js",
- "./_expo/static/js/web/entry-355a6436e7d5ab536a1e81cfea2520f2.js",
- "./_expo/static/js/web/hafalanku-69e474f31798e2f1b430a0355477237e.js",
- "./_expo/static/js/web/index-d16977a115b7c1e88a20f16c8f448107.js",
- "./_expo/static/js/web/khatam-3325e98eef04fc5cd3e3f839b6d2f256.js",
+ "./_expo/static/js/web/_layout-c7c7564cd4b1cc9d3c5a44db98a600ac.js",
+ "./_expo/static/js/web/entry-d187564f429c59e6db4c78a07aed47fa.js",
+ "./_expo/static/js/web/hafalanku-d619b594d17f948dc35cd3d39e2dcd42.js",
+ "./_expo/static/js/web/index-9c3688c1a6eef540edb244843f1da4c0.js",
+ "./_expo/static/js/web/khatam-94b88775cbd58ff795c8442291755690.js",
  "./assets/assets/fonts/Fredoka_400Regular.21baaa627a8c73acd7efb20b85d158d7.ttf",
  "./assets/assets/fonts/Fredoka_500Medium.2aff3363350ce39bb56fd2239929432f.ttf",
  "./assets/assets/fonts/Fredoka_600SemiBold.5d172ab200ed05abeb06705bfaa72f3d.ttf",
