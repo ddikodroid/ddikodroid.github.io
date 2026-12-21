@@ -1,19 +1,19 @@
 // Sambung Ayat service worker: makes the web app installable and playable offline.
 // VERSION and PRECACHE are filled in by scripts/finalize-web.mjs at build time.
-const VERSION = '202612200437';
+const VERSION = '202612210430';
 const PRECACHE = [
- "./_expo/static/js/web/[level]-a46b2cde8fb1ec2067555b546220b0b3.js",
- "./_expo/static/js/web/[n]-130bc092468e2827a50004046fd3e9bd.js",
- "./_expo/static/js/web/[n]-f5908e8d84bf946b9d2432a936c62dbf.js",
- "./_expo/static/js/web/[n]-fdddb2e3b2d4c5a24f4321795891f7f2.js",
- "./_expo/static/js/web/[p]-e0d6f378cb3bbb2ead7f863d1a6880bb.js",
- "./_expo/static/js/web/__common-abdc4305da526ee6c08e8b01e9df85f4.js",
+ "./_expo/static/js/web/[level]-d3cfb62ff3885d3b5f3244b677bb873d.js",
+ "./_expo/static/js/web/[n]-31a79eec781a9883fee4ce5191e6c46d.js",
+ "./_expo/static/js/web/[n]-4923529b88ce2067f7eea447718b6b80.js",
+ "./_expo/static/js/web/[n]-ab5a6be237601acaae0dcaabb46c7441.js",
+ "./_expo/static/js/web/[p]-1c5c3b5e55152cc1890d63e7fa890031.js",
+ "./_expo/static/js/web/__common-e4ac0d8a29e64597adc42642857ee1f0.js",
  "./_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js",
  "./_expo/static/js/web/_layout-c7c7564cd4b1cc9d3c5a44db98a600ac.js",
- "./_expo/static/js/web/entry-d187564f429c59e6db4c78a07aed47fa.js",
- "./_expo/static/js/web/hafalanku-d619b594d17f948dc35cd3d39e2dcd42.js",
- "./_expo/static/js/web/index-9c3688c1a6eef540edb244843f1da4c0.js",
- "./_expo/static/js/web/khatam-94b88775cbd58ff795c8442291755690.js",
+ "./_expo/static/js/web/entry-9499a1b40836bed37896d471c2f86f33.js",
+ "./_expo/static/js/web/hafalanku-2fb8a586873288b3b7fa0f252794e153.js",
+ "./_expo/static/js/web/index-f7e659f0cd79bd0eab3978b48bf5bdaf.js",
+ "./_expo/static/js/web/khatam-44e4916f90d6d4d92d799add5c63ee0d.js",
  "./assets/assets/fonts/Fredoka_400Regular.21baaa627a8c73acd7efb20b85d158d7.ttf",
  "./assets/assets/fonts/Fredoka_500Medium.2aff3363350ce39bb56fd2239929432f.ttf",
  "./assets/assets/fonts/Fredoka_600SemiBold.5d172ab200ed05abeb06705bfaa72f3d.ttf",
