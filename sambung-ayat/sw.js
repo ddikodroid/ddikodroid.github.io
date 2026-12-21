@@ -1,18 +1,18 @@
 // Sambung Ayat service worker: makes the web app installable and playable offline.
 // VERSION and PRECACHE are filled in by scripts/finalize-web.mjs at build time.
-const VERSION = '202612210442';
+const VERSION = '202612210453';
 const PRECACHE = [
  "./_expo/static/js/web/[level]-d3cfb62ff3885d3b5f3244b677bb873d.js",
  "./_expo/static/js/web/[n]-31a79eec781a9883fee4ce5191e6c46d.js",
  "./_expo/static/js/web/[n]-4923529b88ce2067f7eea447718b6b80.js",
  "./_expo/static/js/web/[n]-ab5a6be237601acaae0dcaabb46c7441.js",
  "./_expo/static/js/web/[p]-1c5c3b5e55152cc1890d63e7fa890031.js",
- "./_expo/static/js/web/__common-1237dbc21bf961559cd61f0c157386e3.js",
+ "./_expo/static/js/web/__common-dca9a1a9e717dd2e88ab7127caf616ab.js",
  "./_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js",
  "./_expo/static/js/web/_layout-c7c7564cd4b1cc9d3c5a44db98a600ac.js",
- "./_expo/static/js/web/entry-9499a1b40836bed37896d471c2f86f33.js",
+ "./_expo/static/js/web/entry-15a8b1ca1b2c3165b606f9bb42c6ce34.js",
  "./_expo/static/js/web/hafalanku-2fb8a586873288b3b7fa0f252794e153.js",
- "./_expo/static/js/web/index-f7e659f0cd79bd0eab3978b48bf5bdaf.js",
+ "./_expo/static/js/web/index-66f52eed79687cf25e9bd95ac9e4ae7c.js",
  "./_expo/static/js/web/khatam-44e4916f90d6d4d92d799add5c63ee0d.js",
  "./assets/assets/fonts/Fredoka_400Regular.21baaa627a8c73acd7efb20b85d158d7.ttf",
  "./assets/assets/fonts/Fredoka_500Medium.2aff3363350ce39bb56fd2239929432f.ttf",
